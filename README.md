@@ -13,8 +13,14 @@ Built for the **Solana Perps & Prediction Markets Hackathon** (submissions close
 
 ## Status
 
-Phase 2 — program implemented and tested locally. Devnet deploy + front-end wiring
-land next, per the schedule in `docs/DESIGN.md`.
+Phase 3 — program implemented and tested locally; front-end wired and live.
+Devnet deployment of the program lands as soon as the deployer wallet is funded
+(see the demo section below).
+
+- **Program ID (devnet):** `EYXckmeQ76aSpyuYyMxrEMRxxwJYRayHkXRWQSSttDwE` —
+  [view on Solana Explorer](https://explorer.solana.com/address/EYXckmeQ76aSpyuYyMxrEMRxxwJYRayHkXRWQSSttDwE?cluster=devnet)
+- **Live demo:** https://zynthlabsio.github.io/castpool/ (static front-end in `app/`,
+  published from the `gh-pages` branch)
 
 - `program/` — native Rust Solana program (no Anchor): CreateMarket, PlaceBet,
   ResolveMarket, ClaimWinnings. PDAs: Market, Vault, Position. Parimutuel accounting:
@@ -42,6 +48,16 @@ cargo test                  # LiteSVM test suite (needs the .so built first)
 3. Two wallets stake on opposite sides; the odds bar moves with the pools.
 4. After the deadline the market's creator resolves it; winners claim their pro-rata
    share of the total pool.
+
+## Try it yourself
+
+1. Open the live demo: https://zynthlabsio.github.io/castpool/
+2. Install [Phantom](https://phantom.app) or [Solflare](https://solflare.com) and switch
+   the wallet network to **Devnet**.
+3. Fund the wallet with free devnet SOL at https://faucet.solana.com (choose *Devnet*).
+4. Connect the wallet on the demo page, create a market, and bet YES or NO. After the
+   deadline, the market's creator resolves it and winners claim from the same page —
+   every action is a real devnet transaction against the program above.
 
 ## Resolution note
 
