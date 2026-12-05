@@ -13,12 +13,12 @@ Built for the **Solana Perps & Prediction Markets Hackathon** (submissions close
 
 ## Status
 
-Phase 3 — program implemented and tested locally; front-end wired and live.
-Devnet deployment of the program lands as soon as the deployer wallet is funded
-(see the demo section below).
+Phase 3 complete — program deployed on devnet and exercised end-to-end in a
+recorded two-wallet run (tx links in the demo section below).
 
 - **Program ID (devnet):** `EYXckmeQ76aSpyuYyMxrEMRxxwJYRayHkXRWQSSttDwE` —
   [view on Solana Explorer](https://explorer.solana.com/address/EYXckmeQ76aSpyuYyMxrEMRxxwJYRayHkXRWQSSttDwE?cluster=devnet)
+  ([deploy tx](https://explorer.solana.com/tx/35CPsdCBtsLQNrW8BzJ5sPLyM7VKfwRsvB4ZNT1nBqGZF3kjiZi3GdZjKanfcbXTQ29Cm6q6ER3Sk8RAXptB4tEq?cluster=devnet))
 - **Live demo:** https://zynthlabsio.github.io/castpool/ (static front-end in `app/`,
   published from the `gh-pages` branch)
 
@@ -37,7 +37,9 @@ Devnet deployment of the program lands as soon as the deployer wallet is funded
 
 ```sh
 cd program
-cargo-build-sbf --arch v1   # build target/deploy/castpool.so
+cargo-build-sbf             # build target/deploy/castpool.so (SBPF v3 — required:
+                            # SIMD-0500 is active on devnet, legacy v0/v1/v2
+                            # builds are rejected at deploy time)
 cargo test                  # LiteSVM test suite (needs the .so built first)
 ```
 
@@ -48,6 +50,22 @@ cargo test                  # LiteSVM test suite (needs the .so built first)
 3. Two wallets stake on opposite sides; the odds bar moves with the pools.
 4. After the deadline the market's creator resolves it; winners claim their pro-rata
    share of the total pool.
+
+### Recorded on-chain run (5 Dec 2026)
+
+A full two-wallet run against the deployed program — market
+[`7eVnxjn15kKdiEt2CKHzzjpthLDDC2winxyrQqnzQQuT`](https://explorer.solana.com/address/7eVnxjn15kKdiEt2CKHzzjpthLDDC2winxyrQqnzQQuT?cluster=devnet)
+("CastPool end-to-end demo: does YES take the whole pool?"):
+
+1. [Create market](https://explorer.solana.com/tx/2DXRgHSiqTAUmZg1tfJnHavrvtLenos9PafcXyGvBx76Bpdu6PsA2BqrBiht8kwRpq8ACkuJikxXbqXsF4U4evup?cluster=devnet)
+2. [Wallet A bets 0.2 SOL on YES](https://explorer.solana.com/tx/3Gi6RmKjCkqBPywRPNMu5EgXteRAv6xb1pi7Sx6xmtWFq23YrRruYdGmiGLektztBEDLPXGv32yVvp744RJn8uHM?cluster=devnet)
+3. [Wallet B bets 0.1 SOL on NO](https://explorer.solana.com/tx/57vhn4bJFXEYNJ6ZJTUaSiCZaH8FiSjKbGomoSdD7gYE9cUy9qfJCfA5iXYgSW5J16BsBRgrXvXPy5HMeHR3U6ip?cluster=devnet)
+4. [Creator resolves YES](https://explorer.solana.com/tx/2F8mxEwHhdGNWxP2Zu87qFV49Ru3iCwWpTt7eUW2F55LnBAbQucMgdcMhHXUNLiqBCwN6aWHPwbtRqduicSm3qLG?cluster=devnet)
+5. [Wallet A claims the whole 0.3 SOL pool](https://explorer.solana.com/tx/5WYNLmj3E5YPJxVHjnd99gswn9r1qBV4dLV3a4dZePt9UpgkThKUc5DCTth7w8peYagMy4o5MGZNCEMY3RNKtgFm?cluster=devnet)
+   (staked 0.2, received 0.3)
+6. Wallet B's claim is rejected by the program with custom error `0x5`
+   ("claim rejected, no winning stake") — verified on devnet via transaction
+   simulation against the resolved market.
 
 ## Try it yourself
 
