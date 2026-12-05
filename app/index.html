@@ -3,35 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CastPool — Parimutuel Prediction Markets on Solana</title>
+  <title>CastPool — Parimutuel Prediction Markets on Solana (Devnet)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1>CastPool</h1>
-    <p>Binary parimutuel prediction markets on Solana (devnet). Winners split the pool.</p>
-    <button id="connect-btn" type="button">Connect wallet</button>
-    <span id="wallet-status">Not connected</span>
+    <div class="header-text">
+      <h1>CastPool</h1>
+      <p>Binary parimutuel prediction markets on Solana <strong>devnet</strong>.
+         Stake SOL on YES or NO — when a market resolves, the winning side splits the
+         whole pool pro-rata. No order book, no AMM: the pool ratio <em>is</em> the odds.</p>
+      <p class="meta">
+        Program:
+        <a id="program-link" href="#" target="_blank" rel="noopener"><code id="program-id"></code></a>
+        · Cluster: devnet ·
+        Need test SOL? <a href="https://faucet.solana.com" target="_blank" rel="noopener">Official devnet faucet</a>
+        (choose <em>Devnet</em>), or mine it with <code>devnet-pow</code>.
+      </p>
+    </div>
+    <div class="wallet-box">
+      <label for="wallet-select">Wallet</label>
+      <select id="wallet-select"></select>
+      <button id="connect-btn" type="button">Connect wallet</button>
+      <span id="wallet-status">Not connected</span>
+    </div>
   </header>
 
   <main>
     <section id="create-market">
       <h2>Create a market</h2>
-      <!-- Phase 2: question + deadline form, submits CreateMarket -->
-      <p><em>Coming in phase 2.</em></p>
+      <form id="create-form">
+        <label>
+          Question (max 128 bytes)
+          <input id="create-question" type="text" placeholder="Will SOL close above $200 on Dec 31?" required />
+        </label>
+        <label>
+          Duration (minutes from now)
+          <input id="create-minutes" type="number" min="1" value="120" required />
+        </label>
+        <button type="submit">Create market</button>
+      </form>
+      <p class="hint">The creating wallet becomes the market's resolver: after the deadline
+        it resolves YES or NO, and winners can claim. Creating costs the rent for two
+        on-chain accounts (~0.003 SOL).</p>
     </section>
 
-    <section id="market-list">
-      <h2>Markets</h2>
-      <!-- Phase 2: rendered from on-chain Market accounts -->
-      <p><em>No markets loaded yet.</em></p>
+    <section id="market-list-section">
+      <h2>Markets <button id="refresh-btn" type="button">Refresh</button></h2>
+      <div id="market-list"><p>Loading markets from devnet…</p></div>
+    </section>
+
+    <section id="activity">
+      <h2>Activity</h2>
+      <ul id="log"></ul>
     </section>
   </main>
 
   <footer>
-    <p>Built for the Solana Perps &amp; Prediction Markets Hackathon · MIT · Zynth Labs</p>
+    <p>Built for the Solana Perps &amp; Prediction Markets Hackathon · MIT · Zynth Labs ·
+       <a href="https://github.com/zynthlabsio/castpool" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <p class="hint">Demo build: the market creator is the resolver. The production design is
+       optimistic resolution with a dispute window (price feeds for price questions) — see the
+       repo README.</p>
   </footer>
 
-  <script type="module" src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.98.2/lib/index.iife.min.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
