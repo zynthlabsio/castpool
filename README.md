@@ -13,13 +13,27 @@ Built for the **Solana Perps & Prediction Markets Hackathon** (submissions close
 
 ## Status
 
-Phase 1 — scaffold. Program + front-end land per the schedule in
-[DESIGN.md](https://github.com/zynthlabsio/castpool) (repo copy in `docs/` once published).
+Phase 2 — program implemented and tested locally. Devnet deploy + front-end wiring
+land next, per the schedule in `docs/DESIGN.md`.
 
 - `program/` — native Rust Solana program (no Anchor): CreateMarket, PlaceBet,
-  ResolveMarket, ClaimWinnings. PDAs: Market, Vault, Position.
+  ResolveMarket, ClaimWinnings. PDAs: Market, Vault, Position. Parimutuel accounting:
+  the winning side splits the whole pool pro-rata to stake. Guards: no bets after the
+  deadline or after resolution, no claim before resolution, no double-claim, losing-side
+  claims rejected, only the market creator can resolve.
+- `program/tests/` — LiteSVM end-to-end tests (7 passing): the full demo flow
+  (create → opposite bets → resolve → winner claims more than staked) plus every guard
+  above.
 - `app/` — static web front-end (no build step): list markets, create a market, bet
   YES/NO, resolve, claim. Devnet.
+
+## Development
+
+```sh
+cd program
+cargo-build-sbf --arch v1   # build target/deploy/castpool.so
+cargo test                  # LiteSVM test suite (needs the .so built first)
+```
 
 ## Demo flow (devnet)
 
